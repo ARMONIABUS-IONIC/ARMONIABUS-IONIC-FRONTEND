@@ -1,0 +1,51 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="sticky-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/buses" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Elige tu asiento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page-bg">
+  <ion-spinner name="crescent" *ngIf="cargando" class="ion-margin"></ion-spinner>
+
+  <div class="seat-legend" *ngIf="!cargando">
+    <div class="legend-item"><span class="dot disponible"></span> Disponible</div>
+    <div class="legend-item"><span class="dot seleccionado"></span> Seleccionado</div>
+    <div class="legend-item"><span class="dot ocupado"></span> Ocupado</div>
+  </div>
+
+  <div class="bus-map" *ngIf="!cargando">
+    <div class="piso-block" *ngFor="let piso of pisos">
+      <h3 *ngIf="pisos.length > 1">Piso {{ piso }}</h3>
+      <div class="seat-grid">
+        <button
+          *ngFor="let asiento of asientosPorPiso(piso)"
+          class="seat"
+          [class.disponible]="asiento.estado === 'disponible' && !estaSeleccionado(asiento.id)"
+          [class.seleccionado]="estaSeleccionado(asiento.id)"
+          [class.ocupado]="asiento.estado !== 'disponible' && !estaSeleccionado(asiento.id)"
+          (click)="toggleAsiento(asiento)"
+        >
+          {{ asiento.numero }}
+        </button>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer *ngIf="!cargando">
+  <ion-toolbar class="summary-toolbar">
+    <div class="summary-row">
+      <div>
+        <span class="summary-label">{{ seleccionados.length }} asiento(s)</span>
+        <strong class="summary-total">S/ {{ total | number: '1.2-2' }}</strong>
+      </div>
+      <ion-button class="action-button" (click)="continuar()">
+        Continuar
+        <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

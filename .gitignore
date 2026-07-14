@@ -1,0 +1,32 @@
+# Compiled output
+/dist
+/www
+/tmp
+/out-tsc
+
+# Dependencies
+/node_modules
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+*.launch
+.settings/
+
+# Misc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+npm-debug.log
+testem.log
+/typings
+
+# Capacitor
+/android
+/ios
+
+# System files
+.DS_Store
+Thumbs.db

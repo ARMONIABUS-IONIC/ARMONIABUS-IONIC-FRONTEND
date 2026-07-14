@@ -1,0 +1,65 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { IonicModule, LoadingController } from '@ionic/angular';
+import { AuthService } from '../servicios/auth.service';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, IonicModule],
+  templateUrl: './login.page.html',
+  styleUrl: './login.page.scss',
+})
+export class LoginPage {
+  form: FormGroup;
+  mostrarPassword = false;
+  errorMensaje = '';
+  cargando = false;
+
+  constructor(
+    private fb: FormBuilder,
+    private auth: AuthService,
+    private router: Router,
+    private loadingCtrl: LoadingController
+  ) {
+    this.form = this.fb.group({
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+    });
+  }
+
+  get f() {
+    return this.form.controls;
+  }
+
+  async iniciarSesion(): Promise<void> {
+    this.errorMensaje = '';
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.cargando = true;
+    const loading = await this.loadingCtrl.create({ message: 'Iniciando sesión...' });
+    await loading.present();
+
+    this.auth.login(this.form.value).subscribe({
+      next: async () => {
+        await loading.dismiss();
+        this.cargando = false;
+        this.router.navigate(['/menu']);
+      },
+      error: async (err) => {
+        await loading.dismiss();
+        this.cargando = false;
+        this.errorMensaje = err?.error?.mensaje || 'No se pudo iniciar sesión. Verifica tus datos.';
+      },
+    });
+  }
+
+  irARegistro(): void {
+    this.router.navigate(['/register']);
+  }
+}

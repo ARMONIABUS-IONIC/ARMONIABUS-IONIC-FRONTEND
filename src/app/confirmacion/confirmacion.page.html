@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true" class="page-bg">
+  <ion-spinner name="crescent" *ngIf="cargando" class="ion-margin"></ion-spinner>
+
+  <div class="confirm-wrap" *ngIf="!cargando && reserva">
+    <div class="hero-top hero-top--compact success-hero">
+      <div class="hero-decor hero-decor-1"></div>
+      <div class="hero-decor hero-decor-2"></div>
+
+      <div class="hero-content">
+        <ion-icon name="checkmark-circle" class="hero-icon"></ion-icon>
+        <h1>¡Reserva confirmada!</h1>
+        <p>Te enviamos los detalles de tu viaje. Buen viaje 🚍</p>
+      </div>
+    </div>
+
+    <div class="form-panel">
+      <div class="list-card">
+        <div class="detalle-row">
+          <span>Código de reserva</span>
+          <strong>{{ reserva.id.slice(0, 8).toUpperCase() }}</strong>
+        </div>
+        <div class="detalle-row">
+          <span>Estado</span>
+          <ion-badge color="success">{{ reserva.estado }}</ion-badge>
+        </div>
+        <div class="detalle-row">
+          <span>Total pagado</span>
+          <strong class="precio-total">S/ {{ reserva.total | number: '1.2-2' }}</strong>
+        </div>
+      </div>
+
+      <div class="list-card" *ngIf="reserva.pasajeros?.length">
+        <h3>Pasajeros</h3>
+        <div class="pasajero-row" *ngFor="let p of reserva.pasajeros">
+          <ion-icon name="person-outline"></ion-icon>
+          <span>{{ p.nombre }} {{ p.apellido }} — DNI {{ p.dni }}</span>
+        </div>
+      </div>
+
+      <ion-button expand="block" class="action-button" (click)="irAMenu()">
+        Ir a mis reservas
+        <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

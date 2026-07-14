@@ -1,0 +1,29 @@
+@import '../../theme/shared';
+
+.section-title {
+  margin: 24px 4px 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: $text-dark;
+}
+
+.list-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.reserva-fecha,
+.reserva-pasajeros {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: $text-muted;
+  margin: 4px 0;
+
+  ion-icon {
+    font-size: 16px;
+  }
+}

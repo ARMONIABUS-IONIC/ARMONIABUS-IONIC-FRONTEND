@@ -1,0 +1,31 @@
+@import '../../theme/shared';
+
+.pasajeros-list {
+  padding: 16px 16px 8px;
+
+  @media (min-width: 768px) {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+}
+
+.pasajero-card {
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: $text-dark;
+    margin: 0 0 14px;
+
+    ion-icon {
+      color: $primary-red;
+    }
+  }
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}

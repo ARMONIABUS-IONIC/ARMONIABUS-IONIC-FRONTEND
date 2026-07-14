@@ -1,0 +1,51 @@
+<ion-content [fullscreen]="true" class="page-bg">
+  <div class="hero-top">
+    <div class="hero-decor hero-decor-1"></div>
+    <div class="hero-decor hero-decor-2"></div>
+    <div class="hero-decor hero-decor-3"></div>
+
+    <div class="hero-content">
+      <ion-icon name="bus" class="hero-icon"></ion-icon>
+      <h1>Bus Reservas</h1>
+      <p>Compra tus pasajes de bus de forma rápida, segura y desde cualquier lugar.</p>
+    </div>
+  </div>
+
+  <div class="form-panel">
+    <ion-card class="form-card">
+      <ion-card-content>
+        <div class="form-content">
+          <h2>Viaja sin complicaciones</h2>
+          <p class="subtitle">Elige tu ruta, selecciona tu asiento y paga en segundos.</p>
+
+          <div class="welcome-features">
+            <div class="welcome-feature">
+              <ion-icon name="search-outline"></ion-icon>
+              <span>Busca rutas y horarios disponibles</span>
+            </div>
+            <div class="welcome-feature">
+              <ion-icon name="grid-outline"></ion-icon>
+              <span>Elige tu asiento en el mapa interactivo</span>
+            </div>
+            <div class="welcome-feature">
+              <ion-icon name="card-outline"></ion-icon>
+              <span>Paga con tarjeta, Yape o Plin</span>
+            </div>
+          </div>
+
+          <ion-button expand="block" class="action-button" (click)="irALogin()">
+            <ion-icon name="log-in-outline"></ion-icon>
+            Iniciar sesión
+          </ion-button>
+
+          <div class="toggle-mode">
+            <p>
+              ¿Aún no tienes cuenta?
+              <button class="link-btn" (click)="irARegistro()">Regístrate</button>
+            </p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

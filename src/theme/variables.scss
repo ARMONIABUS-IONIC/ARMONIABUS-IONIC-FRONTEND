@@ -1,0 +1,88 @@
+/* ==========================================================
+   Paleta de la app — degradado rojo/naranja (según diseño dado)
+   ========================================================== */
+:root {
+  /* Marca */
+  --app-primary-red: #e60000;
+  --app-primary-orange: #ff7e00;
+  --app-gradient: linear-gradient(135deg, #e60000 0%, #ff7e00 100%);
+  --app-text-dark: #1a1a2e;
+  --app-text-muted: #6b6b7b;
+  --app-bg: #f8f9fe;
+  --app-input-bg: #f8f4f2;
+
+  /* ---- Ionic color: primary ---- */
+  --ion-color-primary: #e60000;
+  --ion-color-primary-rgb: 230, 0, 0;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #ca0000;
+  --ion-color-primary-tint: #e81a1a;
+
+  /* ---- Ionic color: secondary (naranja) ---- */
+  --ion-color-secondary: #ff7e00;
+  --ion-color-secondary-rgb: 255, 126, 0;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #e06f00;
+  --ion-color-secondary-tint: #ff8b1a;
+
+  /* ---- Ionic color: success ---- */
+  --ion-color-success: #22c55e;
+  --ion-color-success-rgb: 34, 197, 94;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #1ead52;
+  --ion-color-success-tint: #38ca6d;
+
+  /* ---- Ionic color: danger ---- */
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d23c3c;
+  --ion-color-danger-tint: #f15757;
+
+  /* ---- Ionic color: warning ---- */
+  --ion-color-warning: #ffb020;
+  --ion-color-warning-rgb: 255, 176, 32;
+  --ion-color-warning-contrast: #1a1a2e;
+  --ion-color-warning-contrast-rgb: 26, 26, 46;
+  --ion-color-warning-shade: #e09b1c;
+  --ion-color-warning-tint: #ffb836;
+
+  /* ---- Ionic color: dark/medium/light ---- */
+  --ion-color-dark: #1a1a2e;
+  --ion-color-dark-rgb: 26, 26, 46;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #171728;
+  --ion-color-dark-tint: #313143;
+
+  --ion-color-medium: #6b6b7b;
+  --ion-color-medium-rgb: 107, 107, 123;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #5e5e6c;
+  --ion-color-medium-tint: #7a7a88;
+
+  --ion-color-light: #f8f9fe;
+  --ion-color-light-rgb: 248, 249, 254;
+  --ion-color-light-contrast: #1a1a2e;
+  --ion-color-light-contrast-rgb: 26, 26, 46;
+  --ion-color-light-shade: #dadbe0;
+  --ion-color-light-tint: #f9fafe;
+
+  --ion-background-color: #f8f9fe;
+  --ion-text-color: #1a1a2e;
+  --ion-font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.ion-color-secondary {
+  --ion-color-base: var(--ion-color-secondary);
+  --ion-color-base-rgb: var(--ion-color-secondary-rgb);
+  --ion-color-contrast: var(--ion-color-secondary-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-secondary-contrast-rgb);
+  --ion-color-shade: var(--ion-color-secondary-shade);
+  --ion-color-tint: var(--ion-color-secondary-tint);
+}

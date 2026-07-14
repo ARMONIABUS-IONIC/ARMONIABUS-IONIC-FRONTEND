@@ -1,0 +1,40 @@
+@import '../../theme/shared';
+
+.success-hero {
+  background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+}
+
+.detalle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f5;
+  font-size: 14px;
+  color: $text-dark;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  span {
+    color: $text-muted;
+  }
+}
+
+.precio-total {
+  color: $primary-red;
+}
+
+.pasajero-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: $text-dark;
+  padding: 6px 0;
+
+  ion-icon {
+    color: $primary-orange;
+  }
+}

@@ -1,0 +1,50 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="sticky-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/buscar" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ filtro.origen }} → {{ filtro.destino }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page-bg">
+  <div class="results-header">
+    <p *ngIf="filtro.fecha">{{ filtro.fecha | date: 'EEEE d MMMM' }} · {{ buses.length }} bus(es) encontrados</p>
+  </div>
+
+  <div class="results-list">
+    <div class="empty-state" *ngIf="buses.length === 0">
+      <ion-icon name="bus-outline"></ion-icon>
+      <h3>No hay buses disponibles</h3>
+      <p>Intenta con otra fecha o ruta.</p>
+      <ion-button fill="outline" class="ion-margin-top" (click)="volverABuscar()">Volver a buscar</ion-button>
+    </div>
+
+    <div class="list-card bus-card" *ngFor="let bus of buses" (click)="elegirBus(bus)">
+      <div class="bus-card-top">
+        <span class="empresa">{{ bus.empresa }}</span>
+        <span class="badge-gradient">{{ bus.tipo_servicio }}</span>
+      </div>
+
+      <div class="bus-card-times">
+        <div class="time-block">
+          <strong>{{ bus.hora_salida }}</strong>
+          <span>{{ bus.origen }}</span>
+        </div>
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+        <div class="time-block">
+          <strong>{{ bus.hora_llegada }}</strong>
+          <span>{{ bus.destino }}</span>
+        </div>
+      </div>
+
+      <div class="bus-card-footer">
+        <span class="precio">S/ {{ bus.precio | number: '1.2-2' }}</span>
+        <ion-button size="small" class="action-button-small">
+          Elegir
+          <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

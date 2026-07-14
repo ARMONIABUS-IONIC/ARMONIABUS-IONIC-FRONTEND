@@ -1,0 +1,55 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="sticky-toolbar">
+    <ion-title>Mi cuenta</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page-bg">
+  <div class="hero-top hero-top--compact">
+    <div class="hero-decor hero-decor-1"></div>
+    <div class="hero-decor hero-decor-2"></div>
+
+    <div class="hero-content">
+      <ion-icon name="person-circle" class="hero-icon"></ion-icon>
+      <h1>Hola, {{ auth.usuarioActual()?.nombre || 'viajero' }}</h1>
+      <p>¿A dónde quieres viajar hoy?</p>
+    </div>
+  </div>
+
+  <div class="form-panel">
+    <ion-button expand="block" class="action-button" (click)="buscarPasajes()">
+      <ion-icon name="search-outline"></ion-icon>
+      Buscar pasajes
+    </ion-button>
+
+    <h3 class="section-title">Mis reservas</h3>
+
+    <ion-spinner name="crescent" *ngIf="cargando" class="ion-margin"></ion-spinner>
+
+    <div class="empty-state" *ngIf="!cargando && reservas.length === 0">
+      <ion-icon name="ticket-outline"></ion-icon>
+      <h3>Aún no tienes reservas</h3>
+      <p>Cuando reserves un pasaje, aparecerá aquí.</p>
+    </div>
+
+    <div class="list-card" *ngFor="let r of reservas">
+      <div class="list-card-header">
+        <span class="badge-gradient">S/ {{ r.total | number: '1.2-2' }}</span>
+        <ion-badge [color]="colorEstado(r.estado)">{{ r.estado }}</ion-badge>
+      </div>
+      <p class="reserva-fecha" *ngIf="r.creado_en">
+        <ion-icon name="calendar-outline"></ion-icon>
+        {{ r.creado_en | date: 'dd/MM/yyyy HH:mm' }}
+      </p>
+      <p class="reserva-pasajeros" *ngIf="r.pasajeros?.length">
+        <ion-icon name="people-outline"></ion-icon>
+        {{ r.pasajeros?.length }} pasajero(s)
+      </p>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,30 @@
+@import '../../theme/shared';
+
+.welcome-features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.welcome-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8f4f2;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: $text-dark;
+
+  ion-icon {
+    font-size: 22px;
+    color: $primary-red;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}

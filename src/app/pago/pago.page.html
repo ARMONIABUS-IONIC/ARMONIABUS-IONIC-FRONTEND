@@ -1,0 +1,102 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="sticky-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Pago</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page-bg">
+  <div class="form-panel top-panel">
+    <div class="list-card total-card">
+      <span>Total a pagar</span>
+      <strong>S/ {{ total | number: '1.2-2' }}</strong>
+    </div>
+
+    <div class="metodos-grid">
+      <button
+        class="metodo-btn"
+        [class.activo]="metodo === 'tarjeta'"
+        (click)="seleccionarMetodo('tarjeta')"
+        type="button"
+      >
+        <ion-icon name="card-outline"></ion-icon>
+        Tarjeta
+      </button>
+      <button class="metodo-btn" [class.activo]="metodo === 'yape'" (click)="seleccionarMetodo('yape')" type="button">
+        <ion-icon name="phone-portrait-outline"></ion-icon>
+        Yape
+      </button>
+      <button class="metodo-btn" [class.activo]="metodo === 'plin'" (click)="seleccionarMetodo('plin')" type="button">
+        <ion-icon name="phone-portrait-outline"></ion-icon>
+        Plin
+      </button>
+      <button
+        class="metodo-btn"
+        [class.activo]="metodo === 'efectivo'"
+        (click)="seleccionarMetodo('efectivo')"
+        type="button"
+      >
+        <ion-icon name="cash-outline"></ion-icon>
+        Efectivo
+      </button>
+    </div>
+
+    <ion-card class="form-card">
+      <ion-card-content>
+        <form class="form-content" [formGroup]="form" (ngSubmit)="pagar()">
+          <div class="error-message" *ngIf="errorMensaje">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <span>{{ errorMensaje }}</span>
+          </div>
+
+          <ng-container *ngIf="metodo === 'tarjeta'">
+            <div class="form-group">
+              <ion-label>Número de tarjeta</ion-label>
+              <div class="input-wrapper">
+                <ion-icon name="card-outline" class="input-icon"></ion-icon>
+                <ion-input formControlName="numeroTarjeta" placeholder="1234 5678 9012 3456" maxlength="19"></ion-input>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <ion-label>Nombre del titular</ion-label>
+              <div class="input-wrapper">
+                <ion-icon name="person-outline" class="input-icon"></ion-icon>
+                <ion-input formControlName="nombreTitular" placeholder="Como aparece en la tarjeta"></ion-input>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="form-group">
+                <ion-label>Vencimiento</ion-label>
+                <div class="input-wrapper">
+                  <ion-icon name="calendar-outline" class="input-icon"></ion-icon>
+                  <ion-input formControlName="vencimiento" placeholder="MM/AA"></ion-input>
+                </div>
+              </div>
+              <div class="form-group">
+                <ion-label>CVV</ion-label>
+                <div class="input-wrapper">
+                  <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+                  <ion-input formControlName="cvv" placeholder="123" maxlength="4"></ion-input>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <p class="metodo-info" *ngIf="metodo !== 'tarjeta'">
+            <ion-icon name="information-circle-outline"></ion-icon>
+            Se generará un código para completar tu pago con {{ metodo | titlecase }}.
+          </p>
+
+          <ion-button expand="block" class="action-button" type="submit" [disabled]="cargando">
+            <ion-icon name="checkmark-done-outline"></ion-icon>
+            Confirmar y pagar
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

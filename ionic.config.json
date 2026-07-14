@@ -1,0 +1,7 @@
+{
+  "name": "bus-reservas-frontend",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
